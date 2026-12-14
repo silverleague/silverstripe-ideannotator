@@ -128,7 +128,9 @@ class DocBlockGenerator
                 if ($refObject->hasProperty('description')) {
                     // If the property exists, we can set it
                     $refProperty = $refObject->getProperty('description');
-                    $refProperty->setAccessible(true);
+                    if (PHP_VERSION_ID < 80100) {
+                        $refProperty->setAccessible(true);
+                    }
                     $refProperty->setValue($generatedTag, $currentTag->getDescription());
                 }
             }
